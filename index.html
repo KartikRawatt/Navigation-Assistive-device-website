@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Assistive Navigation</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Assistive Navigation System</h1>
+
+  <div class="dashboard">
+    <div class="card" onclick="location.href='user.html'">
+      👤 User Dashboard
+    </div>
+
+    <div class="card" onclick="location.href='caretaker.html'">
+      👨‍⚕️ Caretaker Dashboard
+    </div>
+  </div>
+
+  <div class="actions">
+    <button onclick="callEmergency()">📞 Emergency Call</button>
+    <button onclick="sendSOS()">🚨 SOS</button>
+  </div>
+</div>
+
+<script>
+function callEmergency() {
+  window.location.href = "tel:112";
+}
+
+function sendSOS() {
+  alert("SOS Triggered!");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+    "configurations": [
+        {
+            "name": "ESP32",
+            "includePath": [
+                "${workspaceFolder}",
+                "${workspaceFolder}/esp32",
+                "C:/Users/karti/AppData/Local/Arduino15/packages/esp32/hardware/esp32/*/cores/esp32",
+                "C:/Users/karti/AppData/Local/Arduino15/packages/esp32/hardware/esp32/*/libraries/WiFi/src",
+                "C:/Users/karti/AppData/Local/Arduino15/packages/esp32/hardware/esp32/*/libraries/HTTPClient/src",
+                "C:/Users/karti/AppData/Local/Arduino15/packages/esp32/hardware/esp32/*/variants/*"
+            ],
+            "defines": [
+                "ESP32",
+                "ARDUINO=10819",
+                "_ESP32_"
+            ],
+            "cStandard": "c11",
+            "cppStandard": "c++11",
+            "intelliSenseMode": "gcc-x64",
+            "browse": {
+                "path": [
+                    "${workspaceFolder}",
+                    "C:/Users/karti/AppData/Local/Arduino15/packages/esp32/hardware/esp32/*/cores/esp32",
+                    "C:/Users/karti/AppData/Local/Arduino15/packages/esp32/hardware/esp32/*/libraries"
+                ],
+                "limitSymbolsToIncludedHeaders": false
+            }
+        }
+    ],
+    "version": 4
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Dashboard</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+<script src="js/firebase.js"></script>
+<script src="js/user.js"></script>
+
+<style>
+body { margin:0; font-family: Arial, sans-serif; background:#f5f5f5; }
+#map { height:60vh; width:100%; margin-top:80px; }
+.top-bar {
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  background: linear-gradient(135deg, #0f2027, #203a43);
+  padding:20px;
+  z-index:1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+button { padding:12px 20px; margin:5px; background:#007bff; color:white; border:none; border-radius:5px; cursor:pointer; font-size:14px; font-weight:bold; transition:0.3s; }
+button:hover { background:#0056b3; transform:scale(1.05); }
+button.connected { background:#28a745; }
+#deviceStatus { padding:20px; margin:20px; background:white; border-radius:5px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+#status { padding:20px; margin:20px; text-align:center; font-size:18px; }
+input { padding:10px; margin:20px; width:80%; }
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+  <button id="wifiBtn" onclick="connectWiFi()">📶 WiFi</button>
+  <button id="btBtn" onclick="connectBluetooth()">🔵 Bluetooth</button>
+  <span id="deviceStatus" style="color:white; margin-left:20px; font-weight:bold;">🔴 Not Connected</span>
+</div>
+
+<div id="map"></div>
+
+<div style="padding:20px;">
+  <input id="destination" placeholder="Enter destination">
+  <button onclick="startNavigation()">🧭 Start Navigation</button>
+  <button onclick="sendSOS()" style="background:#dc3545;">🚨 SOS</button>
+</div>
+
+<h2 id="status" style="text-align:center; padding:20px;">Ready</h2>
+
+</body>
+</html>
