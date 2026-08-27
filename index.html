@@ -1,38 +1,207 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Assistive Navigation</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAVIX — Intelligent Assistive Navigation System</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<div class="container">
-  <h1>Assistive Navigation System</h1>
+<div class="portal-wrapper">
 
-  <div class="dashboard">
-    <div class="card" onclick="location.href='user.html'">
-      👤 User Dashboard
+  <!-- Header & Brand -->
+  <header class="brand-header">
+    <div class="brand-logo-badge">
+      <span class="pulse-dot pulse-dot-emerald"></span>
+      <span>AegisNav Protocol v2.4 • System Active</span>
+    </div>
+    
+    <h1 class="brand-title">
+      Assistive <span class="text-gradient-cyan">Navigation</span> System
+    </h1>
+    
+    <p class="brand-subtitle">
+      Real-time precision mobility assistance, radar obstacle detection, and live caretaker telemetry telemetry built for empowerment and safety.
+    </p>
+  </header>
+
+  <!-- Portal Cards Grid -->
+  <main class="portal-cards-grid">
+    
+    <!-- User Portal Card -->
+    <a href="user.html" class="glass-card portal-card" aria-label="Open User Navigation Dashboard">
+      <div class="card-icon-wrapper icon-cyan">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="7" r="4"></circle>
+          <path d="M5.5 21a8.38 8.38 0 0 1 13 0"></path>
+          <path d="M12 11v6"></path>
+          <path d="m9 14 3-3 3 3"></path>
+        </svg>
+      </div>
+
+      <div class="badge badge-info" style="align-self: flex-start; margin-bottom: 12px;">Wearer Portal</div>
+      <h2 class="portal-card-title">User Navigation Suite</h2>
+      <p class="portal-card-desc">
+        Equipped with audio-guided turn directions, dynamic obstacle radar HUD, GPS waypoint tracking, and one-tap emergency SOS.
+      </p>
+
+      <ul class="feature-list">
+        <li class="feature-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Voice-Assisted Speech Turn Guidance
+        </li>
+        <li class="feature-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          ESP32 Ultrasonic Radar & Obstacle Alert
+        </li>
+        <li class="feature-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          WiFi & BLE Hardware Synchronization
+        </li>
+      </ul>
+
+      <div class="btn btn-cyan" style="width: 100%;">
+        <span>Launch User HUD</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </div>
+    </a>
+
+    <!-- Caretaker Portal Card -->
+    <a href="caretaker.html" class="glass-card portal-card" aria-label="Open Caretaker Command Center">
+      <div class="card-icon-wrapper icon-emerald">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+      </div>
+
+      <div class="badge badge-online" style="align-self: flex-start; margin-bottom: 12px;">Command Center</div>
+      <h2 class="portal-card-title">Caretaker Operations</h2>
+      <p class="portal-card-desc">
+        Comprehensive surveillance suite featuring continuous breadcrumb tracking, instantaneous geofence breach alarms, and remote safety protocols.
+      </p>
+
+      <ul class="feature-list">
+        <li class="feature-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Continuous Live GPS Path Tracking
+        </li>
+        <li class="feature-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Instant SOS & Incident Dispatch Stream
+        </li>
+        <li class="feature-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Remote Device Alarm & Battery Telemetry
+        </li>
+      </ul>
+
+      <div class="btn btn-emerald" style="width: 100%;">
+        <span>Open Command Center</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </div>
+    </a>
+
+  </main>
+
+  <!-- Emergency Quick Dock -->
+  <div class="emergency-dock">
+    <div class="dock-label">
+      <span class="pulse-dot pulse-dot-rose"></span>
+      <span>Emergency Protocol:</span>
     </div>
 
-    <div class="card" onclick="location.href='caretaker.html'">
-      👨‍⚕️ Caretaker Dashboard
-    </div>
+    <button class="btn btn-danger btn-sm" onclick="triggerDirectSOS()" title="Send Immediate Emergency Beacon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+      <span>Instant SOS</span>
+    </button>
+
+    <button class="btn btn-ghost btn-sm" onclick="callEmergencyServices()" title="Dial Emergency Dispatch (112)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+      <span>Call Emergency (112)</span>
+    </button>
+
+    <button class="btn btn-ghost btn-sm" onclick="testVoiceWelcome()" title="Test Speech Feedback Engine">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+      <span>Audio Check</span>
+    </button>
   </div>
 
-  <div class="actions">
-    <button onclick="callEmergency()">📞 Emergency Call</button>
-    <button onclick="sendSOS()">🚨 SOS</button>
-  </div>
 </div>
 
+<!-- Toast Container -->
+<div id="toastContainer" class="toast-container"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase.js"></script>
+
 <script>
-function callEmergency() {
-  window.location.href = "tel:112";
+function showToast(message, isDanger = false) {
+  const container = document.getElementById("toastContainer");
+  const toast = document.createElement("div");
+  toast.className = `toast ${isDanger ? 'toast-danger' : 'toast-success'}`;
+  toast.innerHTML = `
+    <span class="pulse-dot ${isDanger ? 'pulse-dot-rose' : 'pulse-dot-emerald'}"></span>
+    <span>${message}</span>
+  `;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 4000);
 }
 
-function sendSOS() {
-  alert("SOS Triggered!");
+function callEmergencyServices() {
+  showToast("Dialing Emergency Services (112)...");
+  setTimeout(() => {
+    window.location.href = "tel:112";
+  }, 600);
+}
+
+function triggerDirectSOS() {
+  if (navigator.vibrate) {
+    navigator.vibrate([300, 100, 300, 100, 500]);
+  }
+  
+  // Send SOS to Firestore or Sync engine
+  if (typeof db !== 'undefined' && db) {
+    navigator.geolocation.getCurrentPosition((pos) => {
+      db.collection("alerts").add({
+        lat: pos.coords.latitude,
+        lng: pos.coords.longitude,
+        message: "SOS TRIGGERED FROM PORTAL",
+        time: Date.now()
+      });
+    }, () => {
+      db.collection("alerts").add({
+        lat: 28.6139,
+        lng: 77.2090,
+        message: "SOS TRIGGERED FROM PORTAL (Default Coord)",
+        time: Date.now()
+      });
+    });
+  }
+
+  showToast("🚨 EMERGENCY SOS BROADCASTED TO CARETAKERS!", true);
+  speakText("Emergency SOS has been triggered and sent to caretakers.");
+}
+
+function testVoiceWelcome() {
+  speakText("Welcome to the NAVIX Assistive Navigation System. All systems are operational.");
+  showToast("Audio Voice Engine: Online & Tested!");
+}
+
+function speakText(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 1.0;
+    utterance.pitch = 1.0;
+    window.speechSynthesis.speak(utterance);
+  }
 }
 </script>
 

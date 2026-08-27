@@ -1,33 +1,211 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Caretaker Dashboard</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAVIX — Caretaker Operations & Footprint Surveillance</title>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <link rel="stylesheet" href="css/style.css">
 
-<script src="js/firebase.js"></script>
-<script src="js/caretaker.js"></script>
-
-<style>
-body { margin:0; font-family: Arial, sans-serif; }
-#map { height:70vh; width:100%; }
-#alerts { background:#300; padding:10px; color:white; }
-#history { height:150px; overflow:auto; background:#222; color:#0f0; padding:10px; }
-</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<div id="map"></div>
+  <!-- Top App Navbar -->
+  <nav class="app-navbar">
+    <a href="index.html" class="nav-brand">
+      <div class="btn-icon btn-ghost" style="border-radius: 50%;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </div>
+      <div>
+        <div class="nav-title">NAVIX <span class="text-gradient-emerald">Command Center</span></div>
+        <div style="font-size: 0.75rem; color: var(--text-muted);">Footprint Tracking & Remote Navigation Dispatch</div>
+      </div>
+    </a>
 
-<h2>🚨 Alerts</h2>
-<div id="alerts"></div>
+    <!-- Action Bar -->
+    <div class="nav-status-group">
+      <div class="badge badge-online">
+        <span class="pulse-dot pulse-dot-emerald"></span>
+        <span id="userLiveStatus">User Active</span>
+      </div>
 
-<h2>📜 History</h2>
-<div id="history"></div>
+      <button class="btn btn-sm btn-danger" onclick="triggerRemoteAlarm()" title="Sound Audio Alarm on Wearer Device">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+        <span>Sound Cane Alarm</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Layout -->
+  <main class="app-main">
+    
+    <div class="caretaker-grid">
+
+      <!-- Left Column: Map & Active Controls -->
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+
+        <!-- User Monitored Profile Header Card -->
+        <div class="user-monitor-header">
+          <div class="user-avatar-group">
+            <div class="user-avatar">👤</div>
+            <div>
+              <div class="user-meta-name">Monitored Wearer: User #1</div>
+              <div class="user-meta-sub" id="userAddressText">Resolving current street location...</div>
+            </div>
+          </div>
+
+          <div class="stats-badges-strip">
+            <div class="stat-pill">
+              <span class="stat-pill-label">👣 Steps</span>
+              <span class="stat-pill-value" id="userStepsCount" style="color: #38bdf8;">0</span>
+            </div>
+
+            <div class="stat-pill">
+              <span class="stat-pill-label">Distance</span>
+              <span class="stat-pill-value" id="userDistanceWalked">0 m</span>
+            </div>
+
+            <div class="stat-pill">
+              <span class="stat-pill-label">Speed</span>
+              <span class="stat-pill-value" id="caretakerSpeed">0.0 km/h</span>
+            </div>
+
+            <div class="stat-pill">
+              <span class="stat-pill-label">Battery</span>
+              <span class="stat-pill-value" id="caretakerBattery" style="color: #34d399;">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-time Surveillance Map -->
+        <div class="map-card-wrapper" style="height: 60vh;">
+          <div id="map"></div>
+
+          <!-- Floating Map Controls Overlay -->
+          <div class="map-floating-overlay">
+            <div class="nav-step-hud" style="max-width: 360px;">
+              <div style="font-size: 0.75rem; color: var(--accent-emerald); font-weight: 700; text-transform: uppercase;">
+                👣 Footprint Tracker
+              </div>
+              <div id="footprintStatusText" style="font-size: 0.95rem; font-weight: 700; color: #fff; margin-top: 2px;">
+                Tracking live footstep coordinates
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-icon btn-emerald" onclick="recenterCaretakerMap()" title="Pan to User Location">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line></svg>
+              </button>
+              
+              <button class="btn btn-icon btn-ghost" onclick="toggleFootprints()" title="Toggle Footprints on Map" id="footprintToggleBtn">
+                👣
+              </button>
+
+              <button class="btn btn-icon btn-ghost" onclick="clearPathHistory()" title="Clear Path Trail">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Remote Navigation Dispatcher, Footprints & Alerts -->
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+
+        <!-- 🎯 Remote Destination Dispatcher for User -->
+        <div class="glass-card user-sidebar-card" style="border-color: rgba(16, 185, 129, 0.4);">
+          <div class="card-heading">
+            <span style="color: #34d399;">🎯 Set Destination for User</span>
+            <span class="badge badge-online">Remote Guide</span>
+          </div>
+
+          <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
+            Enter a destination below to automatically set and start audio turn-by-turn navigation on the blind user's device.
+          </div>
+
+          <div class="input-group" style="margin-bottom: 10px;">
+            <input id="remoteDestinationInput" class="input-field" placeholder="e.g. City Hospital, Metro Station..." onkeypress="handleRemoteEnter(event)" />
+            <button class="btn btn-sm btn-emerald" onclick="dispatchDestinationToUser()">
+              Set Route
+            </button>
+          </div>
+
+          <div class="presets-container">
+            <button class="chip" onclick="quickDispatch('City General Hospital')">🏥 Hospital</button>
+            <button class="chip" onclick="quickDispatch('Home Safe Zone')">🏠 Home</button>
+            <button class="chip" onclick="quickDispatch('Central Metro Station')">🚇 Metro</button>
+            <button class="chip" onclick="quickDispatch('MedPlus Pharmacy')">💊 Pharmacy</button>
+          </div>
+        </div>
+
+        <!-- 👣 Footprint Path History Feed -->
+        <div class="glass-card user-sidebar-card">
+          <div class="card-heading">
+            <span>👣 Footprint Trail Log</span>
+            <span class="badge badge-info" id="waypointCount">0 Steps</span>
+          </div>
+
+          <div id="historyFeed" class="feed-list">
+            <div id="noHistoryMsg" style="text-align: center; color: var(--text-muted); padding: 20px 0; font-size: 0.9rem;">
+              Waiting for user footsteps...
+            </div>
+          </div>
+        </div>
+
+        <!-- 🚨 Emergency SOS Incidents (Filtered for Genuine Alerts Only) -->
+        <div class="glass-card user-sidebar-card">
+          <div class="card-heading">
+            <span style="color: #fda4af;">🚨 Emergency SOS Feed</span>
+            <span class="badge badge-danger" id="alertsCount">0 Active</span>
+          </div>
+
+          <div id="alertsFeed" class="feed-list" style="max-height: 200px;">
+            <div id="noAlertsMsg" style="text-align: center; color: var(--text-muted); padding: 16px 0; font-size: 0.9rem;">
+              No critical incidents. All systems normal.
+            </div>
+          </div>
+        </div>
+
+        <!-- Remote Actions -->
+        <div class="glass-card user-sidebar-card">
+          <div class="card-heading">
+            <span>🛡️ Quick Remote Safety</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <button class="btn btn-primary" onclick="callWearer()" style="width: 100%;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <span>Call Wearer Phone</span>
+            </button>
+
+            <button class="btn btn-ghost" onclick="exportRouteLog()" style="width: 100%;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Export Footprint GPX / JSON</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/geocoder.js"></script>
+  <script src="js/caretaker.js"></script>
 
 </body>
 </html>
